@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "webhook",
+  "name": "small-wood-1fcd",
   "main": "src/index.ts",
   "compatibility_date": "2025-11-19"
   // "compatibility_flags": [
