@@ -1,41 +1,21 @@
-# Webhook
-
-This repository contains a simple webhook example using Hono.
-
-## What it does
-
-- Implements POST /webhook which returns the body of the request as the response.
-
-## Install & Run
-
-Install dependencies:
-
-```bash
+```txt
 npm install
-```
-
-Run server:
-
-```bash
-npm run start
-```
-
-Development (auto reload):
-
-```bash
 npm run dev
 ```
 
-## Example requests
-
-Send JSON:
-
-```bash
-curl -X POST http://localhost:3000/webhook -H "Content-Type: application/json" -d '{"hello":"world"}'
+```txt
+npm run deploy
 ```
 
-Send plain text:
+[For generating/synchronizing types based on your Worker configuration run](https://developers.cloudflare.com/workers/wrangler/commands/#types):
 
-```bash
-curl -X POST http://localhost:3000/webhook -H "Content-Type: text/plain" -d 'hello world'
+```txt
+npm run cf-typegen
+```
+
+Pass the `CloudflareBindings` as generics when instantiation `Hono`:
+
+```ts
+// src/index.ts
+const app = new Hono<{ Bindings: CloudflareBindings }>()
 ```
